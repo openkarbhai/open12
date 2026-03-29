@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Latikaa 🥰</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    overflow: hidden;
+    color: white;
+}
+
+.slide {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+}
+
+.active {
+    display: flex;
+    animation: fade 0.8s ease;
+}
+
+@keyframes fade {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+button {
+    padding: 12px 25px;
+    margin-top: 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.next {
+    background: white;
+    color: #ff4e8a;
+}
+
+.yes {
+    background: #00e676;
+    color: black;
+}
+
+.no {
+    background: #ff1744;
+    color: white;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.emoji {
+    position: absolute;
+    font-size: 28px;
+    animation: floatUp 3s linear infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh); opacity: 1;}
+    to { transform: translateY(-10vh); opacity: 0;}
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Slide 1 -->
+<div class="slide active" id="slide1">
+    <h1>For Latikaa 🥰</h1>
+    <h3>From your khaas dost 🫶🏻</h3>
+    <button class="next" onclick="nextSlide(2)">Next</button>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide" id="slide2">
+    <h1>😭💔</h1>
+    <h2>Kyaa aap mujhse maaf karege 🙏🏻</h2>
+    <button class="yes" id="yesBtn" onclick="nextSlide(3)">Yes 🫂</button>
+    <button class="no" onclick="growYes()">No 💔</button>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide" id="slide3">
+    <h1>😭🥰</h1>
+    <h3>Thankkk youu mujhe pata tha tu maaf kar degi meko 🫂</h3>
+    <h3>Ik you are the best 🫶🏻</h3>
+    <button class="next" onclick="nextSlide(4)">Next</button>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide" id="slide4">
+    <h1>🫂🫂</h1>
+    <p style="max-width:600px; line-height:1.6;">
+        Sorrryy bhaii sorrryy sorrryy abse nhi karuga mzzakk pakkaa sorryy maaf karde bhaii sorrryy sorrryy bhai please sorrryy maaf kardeeeeeee sorrry ab mzzakk karu to sirr fodd dena mera par baat karle sorryy bhai sorrry maaf karde abse nhi karuga sorryy
+    </p>
+    <button class="next" onclick="nextSlide(5)">Next</button>
+</div>
+
+<!-- Slide 5 -->
+<div class="slide" id="slide5">
+    <h1>🥰</h1>
+    <h2>Thankk youu 💐🧇🍓</h2>
+    <p>Yele dher saare flowers, waffle’s, strawberry tub 🍓🧇💐</p>
+    <p>Kyuki tune apne dost ko maaf kara h 🫂🥰</p>
+    <button class="next" onclick="nextSlide(6)">Next</button>
+</div>
+
+<!-- Slide 6 (NEW) -->
+<div class="slide" id="slide6">
+    <h1>😭🙏🏻</h1>
+    <h2>Ab fata fat unblock karde please 🥺💔</h2>
+</div>
+
+<script>
+function nextSlide(n) {
+    document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+    document.getElementById('slide' + n).classList.add('active');
+}
+
+let size = 1;
+function growYes() {
+    let yesBtn = document.getElementById('yesBtn');
+    size += 0.3;
+    yesBtn.style.transform = "scale(" + size + ")";
+}
+
+setInterval(() => {
+    let emoji = document.createElement("div");
+    emoji.classList.add("emoji");
+    emoji.style.left = Math.random() * 100 + "vw";
+    emoji.innerText = ["🥰","😭","💔","🫂","🫶🏻","🙏🏻","🍓","💐"][Math.floor(Math.random()*8)];
+    document.body.appendChild(emoji);
+
+    setTimeout(() => {
+        emoji.remove();
+    }, 3000);
+}, 500);
+</script>
+
+</body>
+</html>
